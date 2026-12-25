@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>구구단 별잡기 · ACE 샘플 게임</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: sans-serif; background: #181a38; color: #fff; overflow: hidden; }
+    .wrap { display: flex; flex-direction: column; height: 100%; max-width: 720px; margin: 0 auto; padding: 14px; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700; }
+    .btn { min-height: 44px; min-width: 44px; border: none; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; padding: 10px 16px; }
+    .btn-sound { background: #2d3266; color: #fff; font-size: 14px; }
+    .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #232752; border-radius: 24px; padding: 20px; text-align: center; gap: 18px; }
+    .question { font-size: clamp(32px, 7vw, 52px); font-weight: 800; color: #ffd95e; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 12px; width: 100%; max-width: 380px; }
+    .choice { background: #ff6b57; color: #fff; min-height: 54px; font-size: 20px; }
+    .choice:active { transform: scale(0.97); }
+    .msg { min-height: 24px; font-size: 16px; font-weight: 700; color: #8ef0c8; }
+    .start-btn { background: #4cd964; color: #12261a; min-height: 52px; font-size: 18px; padding: 12px 28px; }
+    /* A phone held sideways: the frame is 278px high on the game page and hardly more than 370px in full screen, so the four answers stand in one row. */
+    @media (max-height: 400px) {
+      .wrap { padding: 8px 14px; gap: 6px; }
+      .stage { padding: 8px 14px; gap: 6px; border-radius: 16px; }
+      .question { font-size: 34px; }
+      .choices { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 640px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="pill" id="scorePill">점수 0</div>
+      <div class="pill" id="timePill">남은 시간 30초</div>
+      <button class="btn btn-sound" id="soundBtn" type="button">소리 켜짐</button>
+    </div>
+    <div class="stage">
+      <div class="question" id="question">구구단 별잡기</div>
+      <div class="msg" id="msg">알맞은 정답을 골라 별을 모아 보세요!</div>
+      <div class="choices" id="choices"></div>
+      <button class="btn start-btn" id="startBtn" type="button">게임 시작</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var score = 0;
+      var timeLeft = 30;
+      var answer = 0;
+      var timerId = null;
+      var soundOn = true;
+      var audioCtx = null;
+
+      var scorePill = document.getElementById("scorePill");
+      var timePill = document.getElementById("timePill");
+      var questionEl = document.getElementById("question");
+      var msgEl = document.getElementById("msg");
+      var choicesEl = document.getElementById("choices");
+      var startBtn = document.getElementById("startBtn");
+      var soundBtn = document.getElementById("soundBtn");
+
+      function beep(freq, dur) {
+        if (!soundOn) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function postAce(type, payload) {
+        try {
+          window.parent.postMessage(Object.assign({ type: type }, payload || {}), "*");
+        } catch (e) {}
+      }
+
+      function nextQuestion() {
+        var a = 2 + Math.floor(Math.random() * 8);
+        var b = 1 + Math.floor(Math.random() * 9);
+        answer = a * b;
+        questionEl.textContent = a + " × " + b + " = ?";
+        var opts = [answer];
+        while (opts.length < 4) {
+          var cand = Math.max(2, answer + Math.floor(Math.random() * 13) - 6);
+          if (opts.indexOf(cand) === -1) opts.push(cand);
+        }
+        opts.sort(function () { return Math.random() - 0.5; });
+        choicesEl.innerHTML = "";
+        opts.forEach(function (val) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn choice";
+          btn.textContent = String(val);
+          btn.addEventListener("click", function () {
+            if (!timerId) return;
+            if (val === answer) {
+              score += 10;
+              scorePill.textContent = "점수 " + score;
+              msgEl.textContent = "정답이에요! 별 +10";
+              beep(660, 0.09);
+              postAce("ace-score", { score: score, final: false }); // 플레이 중 점수
+              nextQuestion();
+            } else {
+              msgEl.textContent = "아쉬워요, 다시 생각해 볼까요?";
+              beep(220, 0.12);
+            }
+          });
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function startGame() {
+        score = 0;
+        timeLeft = 30;
+        scorePill.textContent = "점수 0";
+        timePill.textContent = "남은 시간 30초";
+        msgEl.textContent = "시작! 빠르게 정답을 골라 보세요.";
+        startBtn.style.display = "none";
+        postAce("ace-start", { slug: "starter-gugudan-star" });
+        nextQuestion();
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(function () {
+          timeLeft -= 1;
+          timePill.textContent = "남은 시간 " + timeLeft + "초";
+          if (timeLeft <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            choicesEl.innerHTML = "";
+            questionEl.textContent = "완료! 최종 점수 " + score;
+            msgEl.textContent = "잘했어요! 다시 도전해 보세요.";
+            startBtn.textContent = "다시 하기";
+            startBtn.style.display = "inline-block";
+            postAce("ace-score", { score: score, final: true }); // 한 판이 끝날 때 한 번
+          }
+        }, 1000);
+      }
+
+      soundBtn.addEventListener("click", function () {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "소리 켜짐" : "소리 꺼짐";
+      });
+      startBtn.addEventListener("click", startGame);
+    })();
+  </script>
+</body>
+</html>
