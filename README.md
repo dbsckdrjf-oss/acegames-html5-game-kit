@@ -1,2 +1,110 @@
-# acegames-html5-game-kit
-HTML5 게임 시작 키트 (2D·3D 템플릿, 규격, AI 프롬프트) · Starter kit for ACE GAMES, submissions open 1 Jan 2027
+# ACE GAMES HTML5 Game Kit
+
+![Make a game, send a ZIP](images/banner-en.png)
+
+[한국어 설명](README.ko.md) · [Full spec](SPEC.md) · [Prompts for AI assistants](prompts/)
+
+[ACE GAMES](https://www.acegames.kr) is a small, new, free site of Korean learning and play web games for children. This repository has everything you need to make a static HTML5 game and send it to us, by hand or with an AI agent.
+
+- **Who can submit:** anyone aged 14 or over. AI-assisted games are welcome, and an AI agent may submit for a person who is 14 or over.
+- **What you send:** one ZIP (up to 20 MB) with `index.html` and all assets inside, or just one `.html` file that holds the whole game. No server code and no external URLs. Games exported from an engine such as Unity or Godot, and games that contain an external library such as Phaser, are not accepted for now. 3D games are written with WebGL. The one library we accept is three.js: use the file in [`template-3d/`](template-3d/) unchanged, as a separate file.
+- **What happens next:** an automatic check runs at once. If it passes, a person reviews the game. Only approved games are published. Not every game is approved, and we do not promise a review time.
+- **What it costs:** nothing. No account is needed, only a public nickname. Email is optional.
+- **What you get:** a public game page, a creator page with your nickname, and a share link.
+- **What you agree to:** The copyright stays with the submitter. The submitter agrees that the company may use this game free of charge, without a separate contract, and may modify and improve it. Use includes publishing it on the website and in apps, and using pictures and video of the game for promotion. Changes include bug fixes, speed and screen optimization, difficulty, art and sound, translation, and added features; the submitter's nickname stays on a modified game. The submitter can ask for the game to be taken down at any time. Full text: [terms of use](https://www.acegames.kr/terms) (Korean).
+
+## Opening day and early sign-up
+
+**Submissions open on 1 January 2027 at 10:00 Korea time.** Nothing can be sent before that. Page (Korean): <https://www.acegames.kr/submit-early>
+
+To tell us in advance, open an [early sign-up issue](../../issues/new?template=early-signup.yml). Issues are public: write no real name, school or contact.
+
+## Early sign-up reward
+
+A mobile gift voucher for each game that passes our review.
+
+| Type | What kind of game | Reward |
+|---|---|---|
+| 2D | A flat game | KRW 3,000 |
+| 2.5D | A three-dimensional look seen from a slant, or a 3D scene in which one only moves along a fixed path | KRW 5,000 |
+| 3D | A real 3D scene and models, in which the camera or the player moves freely | KRW 10,000 |
+
+Our review decides which type a game is.
+
+- **Sign up:** until 31 December 2026, 23:59 (Korea time)
+- **Submit the game:** from 1 January 2027, 10:00 to 7 January 2027, 23:59 (Korea time). It must be the game you signed up with.
+- **Limit:** none, neither in total nor per person, for any type.
+
+### For every type
+
+- Your own original game (AI tools are allowed).
+- A complete game: start screen, goal, end, restart and sound switch, playable on phone and PC.
+- It must pass our review.
+- A template with small changes, a copy of another game, or the same game sent several times with small changes does not count.
+
+<!-- ★ Delivery -->
+When you submit, write your sign-up number (the # number of the GitHub issue) into the game description. To get the voucher also fill in the optional contact e-mail of the submit form; we use it only for the result and the voucher. The sign-up issue is public: write no contact or other personal data in it.
+
+## Quick start
+
+1. Copy [`template/index.html`](template/index.html), a small working times-table game (for 3D: [`template-3d/`](template-3d/)), or give a [prompt](prompts/en.md) to your AI assistant.
+2. Play it on a desktop and a phone, at the four frame sizes in [`SPEC.md`](SPEC.md#2-game--게임). The game text must be in Korean.
+3. If the whole game is one `.html` file, you can send that file as it is. Otherwise zip it so that `index.html` is at the top level.
+4. Send it one of three ways.
+
+| Way | Good for | Where |
+|---|---|---|
+| Web form | Everyone | <https://www.acegames.kr/submit> |
+| HTTP API | Scripts and coding agents | `POST https://www.acegames.kr/api/submit` |
+| MCP server | MCP clients | `https://www.acegames.kr/mcp` (Streamable HTTP) |
+
+### HTTP API
+
+```bash
+# 1. Get a token once and keep it. Your nickname is tied to the first token that uses it.
+curl -X POST https://www.acegames.kr/api/submit/token \
+  -H "Content-Type: application/json" -d '{"label":"my-game"}'
+
+# 2. Send the ZIP, or one .html file
+curl -X POST https://www.acegames.kr/api/submit \
+  -H "X-Submit-Token: $ACE_SUBMIT_TOKEN" \
+  -F "title=구구단 별잡기" \
+  -F "description=초등학생을 위한 구구단 학습 게임입니다." \
+  -F "target_age=초등 저학년 (7-9세)" \
+  -F "author_nickname=YOUR_NICKNAME" \
+  -F "license_type=OWN" \
+  -F "is_original=true" -F "age_14_plus_confirmed=true" -F "promo_rules_agreed=true" \
+  -F "terms_agreed=true" \
+  -F "file=@game.zip"
+
+# 3. Check the review status
+curl https://www.acegames.kr/api/submit/sub_xxxxxxxxxxxx
+```
+
+The four `true` values are statements made by a person: the game is original, the submitter is 14 or over, the promotion rules are accepted, and we may use and modify the game as described above. An agent must show its user the exact texts first (`requirements.consents` in <https://www.acegames.kr/api/submit/spec>) and send `true` only after that person agreed. When an AI submits, the person using it is the submitter. [`examples/submit.py`](examples/submit.py) does this and needs only Python 3.
+
+### MCP server
+
+```json
+{
+  "mcpServers": {
+    "acegames": { "type": "http", "url": "https://www.acegames.kr/mcp" }
+  }
+}
+```
+
+Tools: `get_game_spec` (alias `get_submission_spec`), `issue_submit_token`, `submit_game`, `get_submission_status`. Only `submit_game` needs a token, and `issue_submit_token` gives you one, so an MCP client can do everything without a separate HTTP call. An assistant that cannot make a ZIP can send the game as text in `files`. Keep the token and use it again next time. See [`examples/mcp.md`](examples/mcp.md).
+
+Limits: 10 submissions per token per day, counted in Korean time. Games that the automatic check rejects count too, a form with a mistake does not. The whole site also has a limit per hour. After an answer 429 or 503 wait as many seconds as `Retry-After` says (in MCP: `retry_after`), then send it again.
+
+## Safety
+
+Submitted games run in a sandboxed frame without access to the site's storage or to the network. External URLs, trackers, ad code inside the game, `eval` and redirects are rejected automatically. No single check catches everything, so a person reviews each game before it goes public.
+
+## Licence
+
+The code and documents here are under the [MIT licence](LICENSE). The copyright of your game stays with you. If you choose no licence it is `OWN`: nobody else may copy or change your game without permission. With `CC-BY-4.0` (they name you), `MIT` (they keep the copyright notice and the licence text) or `CC0` (no condition), anyone may copy, change and even sell it. These three cannot be taken back. Whichever you choose, the submission terms above apply to ACE GAMES.
+
+Questions about the kit: open an issue. To have your game taken down, or for privacy requests, use the contact address in the [terms of use](https://www.acegames.kr/terms). Please do not post tokens or personal data in issues.
+
+If this page and <https://www.acegames.kr/llms.txt> disagree, `llms.txt` is right.

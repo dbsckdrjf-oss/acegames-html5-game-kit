@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.zip
+.env
+*.token
+acegames-token.txt
+._*

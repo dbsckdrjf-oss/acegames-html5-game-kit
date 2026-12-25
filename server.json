@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dbsckdrjf-oss/acegames-game-submission",
+  "title": "ACE GAMES Game Submission",
+  "description": "Submit static HTML5 games for Korean children to acegames.kr and check their review status.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.acegames.kr/submit/spec",
+  "icons": [
+    {
+      "src": "https://www.acegames.kr/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.acegames.kr/mcp"
+    }
+  ]
+}
