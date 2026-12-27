@@ -17,9 +17,9 @@
 
 **Submissions open on 1 January 2027 at 10:00 Korea time.** Nothing can be sent before that. Page (Korean): <https://www.acegames.kr/submit-early>
 
-To tell us in advance, open an [early sign-up issue](../../issues/new?template=early-signup.yml). Issues are public: write no real name, school or contact.
+To tell us in advance (optional), open an [early sign-up issue](../../issues/new?template=early-signup.yml). Issues are public: write no real name, school or contact.
 
-## Early sign-up reward
+## Reward
 
 A mobile gift voucher for each game that passes our review.
 
@@ -31,8 +31,8 @@ A mobile gift voucher for each game that passes our review.
 
 Our review decides which type a game is.
 
-- **Sign up:** until 31 December 2026, 23:59 (Korea time)
-- **Submit the game:** from 1 January 2027, 10:00 to 7 January 2027, 23:59 (Korea time). It must be the game you signed up with.
+- **Submit the game:** any time from 1 January 2027, 10:00 (Korea time). No sign-up is needed.
+- **Settlement:** once a month, on the last day, for the games that passed our review in that month. The first one is on 31 January 2027.
 - **Limit:** none, neither in total nor per person, for any type.
 
 ### For every type
@@ -43,7 +43,7 @@ Our review decides which type a game is.
 - A template with small changes, a copy of another game, or the same game sent several times with small changes does not count.
 
 <!-- ★ Delivery -->
-When you submit, write your sign-up number (the # number of the GitHub issue) into the game description. To get the voucher also fill in the optional contact e-mail of the submit form; we use it only for the result and the voucher. The sign-up issue is public: write no contact or other personal data in it.
+The voucher is sent by e-mail after the settlement. To get it, fill in the optional contact e-mail of the submit form; we use it only for the result and the voucher. If we change or end the reward, we say so first on the [page above](https://www.acegames.kr/submit-early); games submitted before that keep the conditions of the day they were submitted. A sign-up issue is public: write no contact or other personal data in it.
 
 ## Quick start
 
