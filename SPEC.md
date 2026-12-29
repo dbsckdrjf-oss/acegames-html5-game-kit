@@ -19,11 +19,12 @@ Canonical source / 기준 문서: <https://www.acegames.kr/llms.txt>, <https://w
 |---|---|---|
 | Format | 형식 | Static HTML5: a ZIP, or one single `.html` file / ZIP 또는 HTML 파일 하나 |
 | Entry file in a ZIP | ZIP의 시작 파일 | `index.html` at the root, or inside one single top folder |
-| Size of the file you send | 보내는 파일의 용량 | 20 MB or less |
-| Unzipped size | 압축 해제 용량 | 60 MB or less |
+| Size of the file you send | 보내는 파일의 용량 | 100 MB or less. Below 30 MB is best: it opens faster on phones / 30MB보다 작은 것이 가장 좋습니다 |
+| One HTML or code file | HTML·코드 파일 하나의 용량 | 50 MB or less |
+| Unzipped size | 압축 해제 용량 | 300 MB or less |
 | Code and other text, without embedded pictures and sounds | 그림과 소리를 뺀 코드와 글자 | 10 MB or less |
-| Files | 파일 수 | 500 or fewer |
-| Files and folders in the ZIP, also those we leave out | ZIP 안의 파일과 폴더(빼는 것 포함) | 2,000 or fewer |
+| Files | 파일 수 | 2,000 or fewer |
+| Files and folders in the ZIP, also those we leave out | ZIP 안의 파일과 폴더(빼는 것 포함) | 8,000 or fewer |
 | Folder levels | 폴더 단계 | 8 or fewer |
 | Path of a file | 파일 경로 | 255 bytes or less. A Korean letter takes 3 bytes / 한글은 한 글자가 3바이트 |
 | Game as text in JSON or MCP (`files`) | JSON·MCP의 `files` | 2 MB or less in total / 모두 합쳐 2MB 이하 |
@@ -112,7 +113,7 @@ A Korean interface and score events are only warnings in the automatic check, bu
 | `age_14_plus_confirmed` | yes | `true`: the submitter is 14 or over. When an AI submits, the person using the AI is the submitter |
 | `promo_rules_agreed` | yes | `true`: no promotion in places unsuitable for children, no false claims, no bots |
 | `terms_agreed` | yes | `true`: a person has read and accepted the terms below |
-| `file`, `zip_base64` or `files` | yes, one of them | `file`: the ZIP or the `.html` file as multipart file. `zip_base64`: the same as base64 in JSON and MCP. `files`: the game as text in JSON and MCP, `[{"path": "index.html", "text": "..."}]`, with `base64` instead of `text` for pictures and sounds, 2 MB or less in total |
+| `file`, `zip_base64`, `files` or `file_id` | yes, one of them | `file`: the ZIP or the `.html` file as multipart file. `zip_base64`: the same as base64 in JSON and MCP. `files`: the game as text in JSON and MCP, `[{"path": "index.html", "text": "..."}]`, with `base64` instead of `text` for pictures and sounds, 2 MB or less in total. `file` and `zip_base64` take up to 20 MB. `file_id`: for a larger game. First send only the file as the raw body to `POST /api/submit/file` with the `X-Submit-Token` header (up to 100 MB, within 10 minutes), then use the `file_id` of the answer with the same token within 2 hours |
 | `contact_email` | no | Only for the result of the review. Never public. Deleted one year after submission, or earlier on request |
 | `slug` | no | Preferred address, `a-z 0-9 -` |
 | `max_score`, `max_score_per_sec` | no | Defaults 100000 and 1000. Higher scores are held for review |

@@ -7,7 +7,7 @@
 [ACE GAMES](https://www.acegames.kr) is a small, new, free site of Korean learning and play web games for children. This repository has everything you need to make a static HTML5 game and send it to us, by hand or with an AI agent.
 
 - **Who can submit:** anyone aged 14 or over. AI-assisted games are welcome, and an AI agent may submit for a person who is 14 or over.
-- **What you send:** one ZIP (up to 20 MB) with `index.html` and all assets inside, or just one `.html` file that holds the whole game. No server code and no external URLs. Games exported from an engine such as Unity or Godot, and games that contain an external library such as Phaser, are not accepted for now. 3D games are written with WebGL. The one library we accept is three.js: use the file in [`template-3d/`](template-3d/) unchanged, as a separate file.
+- **What you send:** one ZIP (up to 100 MB; smaller games open faster on phones, below 30 MB is best) with `index.html` and all assets inside, or just one `.html` file that holds the whole game. No server code and no external URLs. Games exported from an engine such as Unity or Godot, and games that contain an external library such as Phaser, are not accepted for now. 3D games are written with WebGL. The one library we accept is three.js: use the file in [`template-3d/`](template-3d/) unchanged, as a separate file.
 - **What happens next:** an automatic check runs at once. If it passes, a person reviews the game. Only approved games are published. Not every game is approved, and we do not promise a review time.
 - **What it costs:** nothing. No account is needed, only a public nickname. Email is optional.
 - **What you get:** a public game page, a creator page with your nickname, and a share link.
