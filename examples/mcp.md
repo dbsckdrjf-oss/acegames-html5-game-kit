@@ -54,6 +54,7 @@ The token is in `result.structuredContent.token`. Keep it private and use it aga
 
 - `files`: the game as text, for an assistant that cannot make a ZIP. Up to 500 files and 2 MB in total. Use `base64` instead of `text` for pictures and sounds.
 - `zip_base64`: a ZIP, or one `.html` file, up to 20 MB, as base64.
+- `file_id`: for a larger game, up to 100 MB. First send only the file: `curl -X POST -T game.zip -H "X-Submit-Token: <token>" https://www.acegames.kr/api/submit/file`. Then put the `file_id` of the answer here and use the same token. It is good for 2 hours.
 
 ```json
 {

@@ -9,7 +9,6 @@ folder. If there is none, a new one is issued and saved to that file. Keep the f
 your nickname belongs to the first token that uses it.
 """
 import argparse
-import base64
 import io
 import json
 import os
@@ -25,14 +24,14 @@ TOKEN_FILE = Path("acegames-token.txt")
 
 
 def call(url, body=None, headers=None, tries=5):
-    """GET, or POST with a JSON body. When the site is busy, it waits as long as the site says."""
+    """GET, or POST with a JSON body or with the bytes of a file. When the site is busy, it waits as long as the site says."""
     req = urllib.request.Request(
         url,
-        data=None if body is None else json.dumps(body).encode("utf-8"),
+        data=body if body is None or isinstance(body, bytes) else json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json", **(headers or {})},
     )
     try:
-        with urllib.request.urlopen(req, timeout=120) as res:
+        with urllib.request.urlopen(req, timeout=700) as res:
             return json.load(res)
     except urllib.error.HTTPError as err:
         text = err.read().decode("utf-8", "replace")
@@ -42,8 +41,8 @@ def call(url, body=None, headers=None, tries=5):
             time.sleep(int(wait) + 1)
             return call(url, body, headers, tries - 1)
         sys.exit(f"HTTP {err.code}: {text}" + (f"\nTry again in {wait} seconds." if wait else ""))
-    except urllib.error.URLError as err:
-        sys.exit(f"Connection failed: {err.reason}")
+    except OSError as err:
+        sys.exit(f"Connection failed: {getattr(err, 'reason', err)}")
 
 
 def make_zip(game):
@@ -98,8 +97,8 @@ def main():
     args = ap.parse_args()
 
     data = make_zip(args.game)
-    if len(data) > 20 * 1024 * 1024:
-        sys.exit("The game is larger than 20 MB.")
+    if len(data) > 100 * 1024 * 1024:
+        sys.exit("The game is larger than 100 MB.")
     print(f"{args.title} / {args.nickname} / {args.age} / {args.license} / {len(data) / 1024:.1f} KB")
     # These are statements by a person, so an agent must not answer them on its own. The words are those of the submission form.
     rules = call(f"{args.base}/api/submit/spec")["requirements"]
@@ -108,6 +107,9 @@ def main():
         print(f"\n{text['ko']}\n{text['en']}")
         confirm("맞습니까? 동의합니까? Is this true, and do you agree?")
 
+    key = {"X-Submit-Token": get_token(args.base)}
+    print("Sending the file. 100 MB can take some minutes.")
+    file_id = call(f"{args.base}/api/submit/file", data, {**key, "Content-Type": "application/zip"})["file_id"]
     result = call(
         f"{args.base}/api/submit",
         {
@@ -117,9 +119,9 @@ def main():
             "author_nickname": args.nickname,
             "license_type": args.license,
             **dict.fromkeys(rules["consents"], True),
-            "zip_base64": base64.b64encode(data).decode("ascii"),
+            "file_id": file_id,
         },
-        {"X-Submit-Token": get_token(args.base)},
+        key,
     )
     print(f"ID: {result['id']} (꼭 저장해 두세요. Keep it: the result can only be found with it.)\nStatus: {result['status']}")
     print(result["auto_gate_report"]["summary_ko"])
