@@ -7,9 +7,10 @@
 [ACE GAMES](https://www.acegames.kr) is a small, new, free site of Korean learning and play web games for children. This repository has everything you need to make a static HTML5 game and send it to us, by hand or with an AI agent.
 
 - **Who can submit:** anyone aged 14 or over. AI-assisted games are welcome, and an AI agent may submit for a person who is 14 or over.
+- **Already public elsewhere?** An original game that you made yourself may already be free to play elsewhere, and it can still get the reward: once per game, the first time it passes our review. Remove every external address (also share-image addresses such as og:image) and all network access.
 - **What you send:** one ZIP (up to 100 MB; smaller games open faster on phones, below 30 MB is best) with `index.html` and all assets inside, or just one `.html` file that holds the whole game. No server code and no external URLs. Games exported from an engine such as Unity or Godot, and games that contain an external library such as Phaser, are not accepted for now. 3D games are written with WebGL. The one library we accept is three.js: use the file in [`template-3d/`](template-3d/) unchanged, as a separate file.
 - **What happens next:** an automatic check runs at once. If it passes, a person reviews the game. Only approved games are published. Not every game is approved, and we do not promise a review time.
-- **What it costs:** nothing. No account is needed, only a public nickname. Email is optional.
+- **What it costs:** nothing. No account is needed, only a public nickname. A contact e-mail is optional when you only submit a game, and required to receive the voucher.
 - **What you get:** a public game page, a creator page with your nickname, and a share link.
 - **What you agree to:** The copyright stays with the submitter. The submitter agrees that the company may use this game free of charge, without a separate contract, and may modify and improve it. Use includes publishing it on the website and in apps, and using pictures and video of the game for promotion. Changes include bug fixes, speed and screen optimization, difficulty, art and sound, translation, and added features; the submitter's nickname stays on a modified game. The submitter can ask for the game to be taken down at any time. Full text: [terms of use](https://www.acegames.kr/terms) (Korean).
 
@@ -37,13 +38,13 @@ Our review decides which type a game is.
 
 ### For every type
 
-- Your own original game (AI tools are allowed).
+- Your own original game (AI tools are allowed). It may already be free to play elsewhere. The reward is paid once per game, the first time it passes our review.
 - A complete game: start screen, goal, end, restart and sound switch, playable on phone and PC.
 - It must pass our review.
 - A template with small changes, a copy of another game, or the same game sent several times with small changes does not count.
 
 <!-- ★ Delivery -->
-The voucher is sent by e-mail after the settlement. To get it, fill in the optional contact e-mail of the submit form; we use it only for the result and the voucher. If we change or end the reward, we say so first on the [page above](https://www.acegames.kr/submit-early); games submitted before that keep the conditions of the day they were submitted. A sign-up issue is public: write no contact or other personal data in it.
+The voucher is sent by e-mail after the settlement. To get it, fill in the contact e-mail of the submit form (optional when you only submit a game, required to receive the voucher); we use it only for the result and the voucher. If we change or end the reward, we say so first on the [page above](https://www.acegames.kr/submit-early); games submitted before that keep the conditions of the day they were submitted. A sign-up issue is public: write no contact or other personal data in it.
 
 ## Quick start
 
@@ -99,7 +100,7 @@ Limits: 10 submissions per token per day, counted in Korean time. Games that the
 
 ## Safety
 
-Submitted games run in a sandboxed frame without access to the site's storage or to the network. External URLs, trackers, ad code inside the game, `eval` and redirects are rejected automatically. No single check catches everything, so a person reviews each game before it goes public.
+Submitted games run in a sandboxed frame without access to the site's storage or to the network. External URLs that the game would load, trackers, ad code inside the game, `eval` and redirects are rejected automatically. No single check catches everything, so a person reviews each game before it goes public.
 
 ## Licence
 

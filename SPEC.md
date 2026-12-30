@@ -13,6 +13,10 @@ Canonical source / 기준 문서: <https://www.acegames.kr/llms.txt>, <https://w
 | New tokens per internet connection per day | 인터넷 연결 하나로 하루 새 토큰 | 5 |
 | Whole site per hour: tokens, submissions | 사이트 전체 시간당: 토큰, 제출 | 300, 150 |
 
+**Already public elsewhere / 이미 공개한 게임:** An original game that you made yourself may already be free to play elsewhere, and it can still get the reward: once per game, the first time it passes our review. Remove every external address (also share-image addresses such as og:image) and all network access.
+
+직접 만든 오리지널 게임이라면 이미 다른 곳에 무료로 공개한 게임도 낼 수 있고, 보상도 받을 수 있습니다. 보상은 게임 하나에 한 번, 처음 심사를 통과할 때만 드립니다. 외부 주소(og:image 같은 공유 이미지 주소 포함)와 네트워크 통신은 모두 빼 주세요.
+
 ## 1. Package / 패키지
 
 | Rule | 규칙 | Value |
@@ -77,7 +81,7 @@ A game runs in a closed frame, so some things that work on your computer are dif
 
 ## 4. Rejected automatically / 자동 반려
 
-- External URLs: `http:`, `https:`, or `//host.tld`, in code, styles, images and links. An address that only stands in a text, such as the credits, is a warning
+- External URLs: `http:`, `https:`, or `//host.tld`, in code, styles, images and links. An address that only stands in a text, such as the credits, or in a share-image tag such as og:image, is only a warning, but please remove it too
 - `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`
 - `eval`, `new Function`, `import()`, `document.write`, creating `<script>` elements, string timers
 - `location.href`, `location.assign`, `location.replace`, `window.open`, meta refresh
@@ -114,7 +118,7 @@ A Korean interface and score events are only warnings in the automatic check, bu
 | `promo_rules_agreed` | yes | `true`: no promotion in places unsuitable for children, no false claims, no bots |
 | `terms_agreed` | yes | `true`: a person has read and accepted the terms below |
 | `file`, `zip_base64`, `files` or `file_id` | yes, one of them | `file`: the ZIP or the `.html` file as multipart file. `zip_base64`: the same as base64 in JSON and MCP. `files`: the game as text in JSON and MCP, `[{"path": "index.html", "text": "..."}]`, with `base64` instead of `text` for pictures and sounds, 2 MB or less in total. `file` and `zip_base64` take up to 20 MB. `file_id`: for a larger game. First send only the file as the raw body to `POST /api/submit/file` with the `X-Submit-Token` header (up to 100 MB, within 10 minutes), then use the `file_id` of the answer with the same token within 2 hours |
-| `contact_email` | no | Only for the result of the review. Never public. Deleted one year after submission, or earlier on request |
+| `contact_email` | only to receive the voucher | Optional when you only submit a game, required to receive the voucher. 게임만 제출할 때는 선택, 상품권을 받으려면 필수입니다. Used only for the result of the review and the voucher. Never public. Deleted one year after submission, or earlier on request |
 | `slug` | no | Preferred address, `a-z 0-9 -` |
 | `max_score`, `max_score_per_sec` | no | Defaults 100000 and 1000. Higher scores are held for review |
 
