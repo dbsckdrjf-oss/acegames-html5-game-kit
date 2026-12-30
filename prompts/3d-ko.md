@@ -8,7 +8,7 @@
 2. three.min.js(three.js r124)는 내가 ACE GAMES에서 받은 파일을 같은 폴더에 넣을게요. 이 파일을 다시 쓰거나, 고치거나, 코드에 붙여 넣지 마세요.
 3. index.html에서 <script src="three.min.js"></script>, <script src="game.js"></script> 순서로 불러오고, 전역 변수 THREE를 쓰세요. import 문은 쓰지 마세요.
 4. r124에 있는 기능만 쓰세요. 예를 들어 CapsuleGeometry는 없어요. OrbitControls, GLTFLoader 같은 추가 파일도 쓰지 마세요.
-5. 인터넷 주소(CDN, 글꼴, 그림, 소리)를 하나도 쓰지 마세요.
+5. 인터넷 주소(CDN, 글꼴, 그림, 소리, og:image 같은 공유 이미지)를 하나도 쓰지 마세요.
 
 [코드에 쓰면 안 되는 것]
 fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, 코드로 만든 script 태그, location 이동, window.open, window.top, WebAssembly, requestPointerLock, requestFullscreen, alert, confirm, prompt. localStorage는 게임을 닫으면 지워지니 저장에 기대지 마세요.

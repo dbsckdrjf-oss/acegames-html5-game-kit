@@ -15,7 +15,7 @@ Rules
 2. All text on screen in natural Korean. Text 12px or larger, buttons 40px or larger, and a sound on/off button.
 3. On the site the game runs in a frame of 822x620 (computer), 742x620 (tablet), 364x620 (phone) or 818x278 (phone held sideways). No clipping or scrolling at any of these four sizes. Support mouse and touch.
 4. Include a start button, a score, an end screen and a replay button. No violence, ads or personal data fields.
-5. Do not use external URLs, external fonts or libraries, fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, window.open, window.top or any page navigation. These are rejected automatically.
+5. Do not use external URLs, external fonts or libraries, fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, window.open, window.top or any page navigation. These are rejected automatically. Also remove share-image addresses such as og:image.
 6. The site reads the code as text. So do not write the forbidden words of rule 5 in comments or in texts on the screen either, and do not name a variable location or a function fetch.
 7. When a round starts: window.parent.postMessage({ type: "ace-start" }, "*");
    When the score changes: window.parent.postMessage({ type: "ace-score", score: SCORE, final: false }, "*");
@@ -50,7 +50,7 @@ Steps
    - terms_agreed: do I agree that ACE GAMES may use and modify the game as it says?
    - age_14_plus_confirmed: am I 14 or over?
    - promo_rules_agreed: do I accept the promotion rules?
-   Fill in a contact email only if I want that.
+   Ask me about a contact email: it is optional when I only submit the game, and required to receive the reward voucher. Fill it in only if I want that.
 4. If I agree to all four, get a token from POST /api/submit/token and save it in a private file on this computer. If I already have a token, use that one. Never put it in chat or in a public repository.
 5. Submit index.html, or a ZIP with index.html at the top level, once to POST /api/submit. If the answer is 429 or 503, wait as many seconds as Retry-After says before you try again.
 6. If it is rejected automatically, show me the reasons, fix them, and ask before you submit again. The limit is 10 submissions a day.

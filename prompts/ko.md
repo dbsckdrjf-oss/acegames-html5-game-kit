@@ -15,7 +15,7 @@
 2. 화면 글은 모두 자연스러운 한국어. 글자 12px 이상, 버튼 40px 이상, 소리 켜기/끄기 버튼 포함.
 3. 사이트에서는 게임이 822x620(컴퓨터), 742x620(태블릿), 364x620(휴대폰 세로), 818x278(휴대폰 가로) 크기의 칸 안에 나와. 네 크기에서 모두 잘리거나 스크롤되지 않게. 마우스와 터치 모두 지원.
 4. 시작 버튼, 점수, 끝 화면, 다시 하기가 있어야 해. 폭력, 광고, 개인정보 입력은 넣지 마.
-5. 외부 URL, 외부 글꼴·라이브러리, fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, window.open, window.top, 페이지 이동 코드는 쓰지 마. 이런 코드가 있으면 자동으로 반려돼.
+5. 외부 URL, 외부 글꼴·라이브러리, fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, window.open, window.top, 페이지 이동 코드는 쓰지 마. 이런 코드가 있으면 자동으로 반려돼. og:image 같은 공유 이미지 주소도 빼 줘.
 6. 사이트는 코드를 글자로 읽어서 검사해. 그러니 5번의 낱말은 주석이나 화면 글에도 쓰지 말고, location이라는 변수 이름과 fetch라는 함수 이름도 쓰지 마.
 7. 게임을 시작할 때: window.parent.postMessage({ type: "ace-start" }, "*");
    점수가 바뀔 때: window.parent.postMessage({ type: "ace-score", score: 점수, final: false }, "*");
@@ -50,7 +50,7 @@ https://www.acegames.kr/llms.txt 를 먼저 읽고, 그 규격에 맞는 한국 
    - terms_agreed: ACE GAMES가 게임을 이용하고 수정하는 데 동의하는지
    - age_14_plus_confirmed: 내가 만 14세 이상인지
    - promo_rules_agreed: 홍보 규칙에 동의하는지
-   연락용 이메일은 내가 원할 때만 넣어.
+   연락용 이메일도 나에게 물어봐. 게임만 제출할 때는 선택이고, 상품권을 받으려면 필수야. 내가 원할 때만 넣어.
 4. 모두 동의하면 POST /api/submit/token 으로 토큰을 받아 이 컴퓨터의 비공개 파일에 저장해. 이미 받은 토큰이 있으면 그것을 써. 토큰은 채팅이나 공개 저장소에 적지 마.
 5. index.html 파일 하나, 또는 index.html이 맨 위에 있는 ZIP을 POST /api/submit 으로 한 번 제출해. 429나 503이 오면 Retry-After에 적힌 초만큼 기다렸다가 다시 보내.
 6. 자동 반려되면 사유를 보여 주고 고친 다음, 다시 제출해도 되는지 물어봐. 하루 10번까지만 제출할 수 있어.
