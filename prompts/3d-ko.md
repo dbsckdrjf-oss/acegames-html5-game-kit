@@ -18,7 +18,7 @@
 5. 인터넷 주소(CDN, 글꼴, 그림, 소리, og:image 같은 공유 이미지)를 하나도 쓰지 마세요.
 
 [코드에 쓰면 안 되는 것]
-fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, 코드로 만든 script 태그, location 이동, window.open, window.top, WebAssembly, requestPointerLock, requestFullscreen, alert, confirm, prompt. localStorage는 게임을 닫으면 지워지니 저장에 기대지 마세요.
+fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, 코드로 만든 script 태그, location 이동, window.open, window.top, WebAssembly, requestPointerLock, requestFullscreen, alert, confirm, prompt. localStorage에 넣은 내용은 그 브라우저에 남지만(게임 하나에 200,000자까지) 지워질 수 있으니, 저장이 없어도 처음부터 되게 하세요.
 
 [모양과 소리]
 - 상자, 원뿔, 공을 그대로 이어 붙인 모양으로 끝내지 마세요. BufferGeometry, ExtrudeGeometry, LatheGeometry, TubeGeometry로 둥근 모서리와 굴곡이 있는 정교한 모양을 만드세요.

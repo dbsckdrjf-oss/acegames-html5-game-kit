@@ -21,13 +21,13 @@ Rules
 2. All text on screen in natural Korean. Text 12px or larger, buttons 40px or larger, and a sound on/off button.
 3. On the site the game runs in a frame of 822x620 (computer), 742x620 (tablet), 364x620 (phone) or 818x278 (phone held sideways). No clipping or scrolling at any of these four sizes. Support mouse and touch.
 4. Include a start button, a score, an end screen and a replay button. No violence, ads or personal data fields. Polish the graphics (colour, light and shade, movement) so that it looks like a finished game. A game with rough or careless graphics, or one that is over after a few tries, cannot pass the review.
-   Amount and growth: At least 5 minutes until the first clear, or endless play that really becomes harder and changes. At least 3 stages, each with a new place, opponent or way of playing (higher numbers alone do not count); puzzle, board and card games need at least 3 clearly different levels of difficulty instead. At least one kind of growth within one sitting: upgrades, unlocking, collecting or equipment.
+   Amount and growth: At least 5 minutes until the first clear, or endless play that really becomes harder and changes. At least 3 stages, each with a new place, opponent or way of playing (higher numbers alone do not count); puzzle, board and card games need at least 3 clearly different levels of difficulty instead. At least one kind of growth that is saved in localStorage: upgrades, unlocking, collecting or equipment.
 5. Do not use external URLs, external fonts or libraries, fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, window.open, window.top or any page navigation. These are rejected automatically. Also remove share-image addresses such as og:image.
 6. The site reads the code as text. So do not write the forbidden words of rule 5 in comments or in texts on the screen either, and do not name a variable location or a function fetch.
 7. When a round starts: window.parent.postMessage({ type: "ace-start" }, "*");
    When the score changes: window.parent.postMessage({ type: "ace-score", score: SCORE, final: false }, "*");
    Once when the round ends: window.parent.postMessage({ type: "ace-score", score: SCORE, final: true }, "*");
-8. On the site alert(), confirm() and prompt() open no window, and localStorage is cleared when the page is closed. Build questions and messages into the game itself, and let it work without saved data.
+8. On the site alert(), confirm() and prompt() open no window. Build questions and messages into the game itself. What the game puts into localStorage stays in that browser (up to 200,000 characters), so save the progress there, but let the game also start without a save.
 9. Do not copy characters, art, music or names from other games.
 
 When you finish, check that the amount and growth of rule 4 are there, check the code against rules 5 and 6 and fix any problem.
@@ -51,7 +51,7 @@ Read https://www.acegames.kr/llms.txt first, then make a web game for Korean chi
 
 Steps
 1. Build the game as one index.html without a game engine or a library, and run it at 822x620, 742x620, 364x620 and 818x278.
-   A game below the level of the minimum games named in llms.txt cannot pass. At least 5 minutes until the first clear, or endless play that really becomes harder and changes. At least 3 stages, each with a new place, opponent or way of playing (higher numbers alone do not count); puzzle, board and card games need at least 3 clearly different levels of difficulty instead. At least one kind of growth within one sitting: upgrades, unlocking, collecting or equipment.
+   A game below the level of the minimum games named in llms.txt cannot pass. At least 5 minutes until the first clear, or endless play that really becomes harder and changes. At least 3 stages, each with a new place, opponent or way of playing (higher numbers alone do not count); puzzle, board and card games need at least 3 clearly different levels of difficulty instead. At least one kind of growth that is saved in localStorage: upgrades, unlocking, collecting or equipment.
 2. Open it for me and wait until I have tried it.
 3. Before submitting, show me the texts of the four agreements in llms.txt word for word and ask me about each one. Do not answer for me.
    - is_original: is the game original?
