@@ -22,15 +22,25 @@ To tell us in advance (optional), open an [early sign-up issue](../../issues/new
 
 ## Reward
 
+**What changed (1 January 2027, 20:00, Korea time):** our review asks for more. There is now a minimum game for each type, and new rules for amount, stages and growth; 3D has further points. The reward amounts are the same.
+
+**These games are the minimum. A game below their level cannot pass.** We compare graphics, play, amount and polish side by side with them.
+
+| Type | Minimum | Ages |
+|---|---|---|
+| 2D | [번개 소대 (Thunder Squad)](https://www.acegames.kr/games/thunder-squad) | 12+ |
+| 2.5D | [꼬마검사 던전 (Tiny Blade Dungeon)](https://www.acegames.kr/games/tiny-blade-dungeon) | 9+ |
+| 3D | [블리츠 스쿼드 (Blitz Squad)](https://www.acegames.kr/games/blitz-squad) | 7+ |
+
 A mobile gift voucher for each game that passes our review.
 
 | Type | What kind of game | Reward |
 |---|---|---|
 | 2D | A game made with flat pictures. A game in which only the background is drawn at a slant is also 2D | KRW 3,000 |
-| 2.5D | A game with a sense of depth in which the character or vehicle also moves in depth. A 3D game that does not meet every point for 3D also counts as 2.5D | KRW 5,000 |
-| 3D | A game with a real 3D scene and models that has all three: (1) the camera turns, or one moves over ground with different heights; (2) the models are detailed and have materials (models only put together from basic shapes such as boxes and cones do not count); (3) there are several stages or goals | KRW 10,000 |
+| 2.5D | A game with a sense of depth in which the character or vehicle also moves in depth. A 3D game below the 3D conditions counts as 2.5D if it reaches the minimum for 2.5D; otherwise it cannot pass | KRW 5,000 |
+| 3D | A game with a real 3D scene and models that has all five: (1) the camera turns, or one moves over ground with different heights; (2) the models are detailed and have materials (models only put together from basic shapes such as boxes and cones do not count); (3) at least 5 stages; (4) at least 2 different places; (5) it is as good as Blitz Squad: detailed figures with moving arms and legs, light and shadow, places full of details, opponents or team mates, a map, effects | KRW 10,000 |
 
-Our review decides which type a game is. These types apply to games submitted from 1 January 2027, 15:00 (Korea time). Games submitted earlier are reviewed under the previous description.
+Our review decides which type a game is. The present conditions apply to games submitted from 1 January 2027, 20:00 (Korea time). Games sent before then and still under review are judged by the new minimum too, and games that had already passed were checked again. The reward amounts are unchanged. Makers whose game needs work find the reasons, the deadline and the reward kept for them under 제출 상태 조회 (submission status) on the [submit page](https://www.acegames.kr/submit). Each improved game is paid once.
 
 - **Submit the game:** any time from 1 January 2027, 10:00 (Korea time). No sign-up is needed.
 - **Settlement:** once a month, on the last day, for the games that passed our review in that month. The first one is on 31 January 2027.
@@ -40,16 +50,20 @@ Our review decides which type a game is. These types apply to games submitted fr
 
 - Your own original game (AI tools are allowed). It may already be free to play elsewhere. The reward is paid once per game, the first time it passes our review.
 - A complete game: start screen, goal, end, restart and sound switch, playable on phone and PC.
-- The picture is clean and good to look at. A game with rough or careless graphics does not pass, whatever its type.
+- It takes at least 5 minutes until the first clear. An endless game has to become really harder and change as one plays.
+- At least 3 stages, each with a new place, opponent or way of playing. Stages with only higher numbers do not count. Puzzle, board and card games need at least 3 clearly different levels of difficulty instead.
+- At least one kind of growth: upgrades, unlocking, collecting or equipment. Records or a collection are enough for puzzle and board games. Saved data is cleared when the page is closed, so growth within one sitting is fine.
+- A game with rough or careless graphics, or one that is over after a few tries, cannot pass, whatever its type. You get the reasons and may improve it and submit it again.
+- Your next game has to be a new game, not your earlier one with other pictures.
 - It must pass our review.
 - A template with small changes, a copy of another game, or the same game sent several times with small changes does not count.
 
 <!-- ★ Delivery -->
-The voucher is sent by e-mail after the settlement. To get it, fill in the contact e-mail of the submit form (optional when you only submit a game, required to receive the voucher); we use it only for the result and the voucher. If we change or end the reward, we say so first on the [page above](https://www.acegames.kr/submit-early); games submitted before that keep the conditions of the day they were submitted. A sign-up issue is public: write no contact or other personal data in it.
+The voucher is sent by e-mail after the settlement. To get it, fill in the contact e-mail of the submit form (optional when you only submit a game, required to receive the voucher); we use it only for the result and the voucher. If we change or end the reward, we say so first on the [page above](https://www.acegames.kr/submit-early). A sign-up issue is public: write no contact or other personal data in it.
 
 ## Quick start
 
-1. Copy [`template/index.html`](template/index.html), a small working times-table game (for 3D: [`template-3d/`](template-3d/)), or give a [prompt](prompts/en.md) to your AI assistant.
+1. Copy [`template/index.html`](template/index.html), a small working times-table game (for 3D: [`template-3d/`](template-3d/), only a technical sample that would not pass as it is), or give a [prompt](prompts/en.md) to your AI assistant.
 2. Play it on a desktop and a phone, at the four frame sizes in [`SPEC.md`](SPEC.md#2-game--게임). The game text must be in Korean.
 3. If the whole game is one `.html` file, you can send that file as it is. Otherwise zip it so that `index.html` is at the top level.
 4. Send it one of three ways.

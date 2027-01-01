@@ -13,6 +13,8 @@ Canonical source / 기준 문서: <https://www.acegames.kr/llms.txt>, <https://w
 | New tokens per internet connection per day | 인터넷 연결 하나로 하루 새 토큰 | 5 |
 | Whole site per hour: tokens, submissions | 사이트 전체 시간당: 토큰, 제출 | 300, 150 |
 
+**Minimum level / 최소 기준:** These games are the minimum, and a game below their level cannot pass: 2D [번개 소대](https://www.acegames.kr/games/thunder-squad) (12+), 2.5D [꼬마검사 던전](https://www.acegames.kr/games/tiny-blade-dungeon) (9+), 3D [블리츠 스쿼드](https://www.acegames.kr/games/blitz-squad) (7+). 이 수준에 못 미치면 통과할 수 없어요. 모든 기준: [README.ko.md](README.ko.md), [README.md](README.md).
+
 **Already public elsewhere / 이미 공개한 게임:** An original game that you made yourself may already be free to play elsewhere, and it can still get the reward: once per game, the first time it passes our review. Remove every external address (also share-image addresses such as og:image) and all network access.
 
 직접 만든 오리지널 게임이라면 이미 다른 곳에 무료로 공개한 게임도 낼 수 있고, 보상도 받을 수 있습니다. 보상은 게임 하나에 한 번, 처음 심사를 통과할 때만 드립니다. 외부 주소(og:image 같은 공유 이미지 주소 포함)와 네트워크 통신은 모두 빼 주세요.
