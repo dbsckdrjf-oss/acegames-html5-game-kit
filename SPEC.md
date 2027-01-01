@@ -102,7 +102,7 @@ The check reads text, also in comments and in the words of the game, so it can s
 
 These pass / 다음 코드는 통과합니다: `this["level"]`, `window[name + "x"]`, `//player.score`, `deck.fetch()`, `location.reload()`.
 
-A Korean interface and score events are only warnings in the automatic check, but the human reviewer looks at them. 한국어 UI와 점수 이벤트가 없으면 자동 검사에서는 경고만 뜨지만, 사람이 검토할 때 확인합니다.
+A Korean interface and score events are only warnings in the automatic check, but the human reviewer looks at them. 한국어 UI와 점수 이벤트가 없으면 자동 검사에서는 경고만 뜨지만, 사람이 심사할 때 확인합니다.
 
 ## 5. Fields / 제출 항목
 
@@ -139,7 +139,7 @@ Full text / 전체 내용: <https://www.acegames.kr/terms>
 | Status | Meaning | 의미 |
 |---|---|---|
 | `auto_rejected` | Failed the automatic check. The report lists each problem. | 자동 검사 반려, 사유 표시 |
-| `pending_review` | Waiting for a person to review it | 사람 검토 대기 |
+| `pending_review` | Waiting for a person to review it | 사람 심사 대기 |
 | `approved` | Public at `/games/{slug}` | 공개됨 |
 | `rejected` | Not published. `review_reason` says why. | 반려, 사유 표시 |
 | `withdrawn` | Was public and has been taken down. | 공개했다가 내림 |

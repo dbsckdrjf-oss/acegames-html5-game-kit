@@ -26,11 +26,11 @@ A mobile gift voucher for each game that passes our review.
 
 | Type | What kind of game | Reward |
 |---|---|---|
-| 2D | A flat game | KRW 3,000 |
-| 2.5D | A three-dimensional look seen from a slant, or a 3D scene in which one only moves along a fixed path | KRW 5,000 |
-| 3D | A real 3D scene and models, in which the camera or the player moves freely | KRW 10,000 |
+| 2D | A game made with flat pictures. A game in which only the background is drawn at a slant is also 2D | KRW 3,000 |
+| 2.5D | A game with a sense of depth in which the character or vehicle also moves in depth. A 3D game that does not meet every point for 3D also counts as 2.5D | KRW 5,000 |
+| 3D | A game with a real 3D scene and models that has all three: (1) the camera turns, or one moves over ground with different heights; (2) the models are detailed and have materials (models only put together from basic shapes such as boxes and cones do not count); (3) there are several stages or goals | KRW 10,000 |
 
-Our review decides which type a game is.
+Our review decides which type a game is. These types apply to games submitted from 1 January 2027, 15:00 (Korea time). Games submitted earlier are reviewed under the previous description.
 
 - **Submit the game:** any time from 1 January 2027, 10:00 (Korea time). No sign-up is needed.
 - **Settlement:** once a month, on the last day, for the games that passed our review in that month. The first one is on 31 January 2027.
@@ -40,6 +40,7 @@ Our review decides which type a game is.
 
 - Your own original game (AI tools are allowed). It may already be free to play elsewhere. The reward is paid once per game, the first time it passes our review.
 - A complete game: start screen, goal, end, restart and sound switch, playable on phone and PC.
+- The picture is clean and good to look at. A game with rough or careless graphics does not pass, whatever its type.
 - It must pass our review.
 - A template with small changes, a copy of another game, or the same game sent several times with small changes does not count.
 
