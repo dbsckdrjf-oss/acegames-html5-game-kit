@@ -66,8 +66,8 @@ Only the best score of a round is saved. Without `final: true` it is saved later
 
 A game runs in a closed frame, so some things that work on your computer are different on our site. 게임은 격리된 화면 안에서 실행되어, 내 컴퓨터에서 잘 되던 기능도 다를 수 있습니다.
 
-- Saves: localStorage and sessionStorage keep their content only while the game is open. Closing or reloading the page clears them. Cookies and IndexedDB are not available.
-  저장: localStorage와 sessionStorage에 넣은 내용은 게임이 열려 있는 동안만 남아요. 페이지를 닫거나 새로 고치면 지워져요. 쿠키와 IndexedDB는 쓸 수 없어요.
+- Saves: what the game puts into localStorage stays in that browser on that device, so a child can go on at the next visit. The limit is 200,000 characters for one game, counted as the JSON of its whole localStorage; above that nothing new is kept and the save before it stays. A save can disappear, so the game must also start without one, and a new version has to read old saves. sessionStorage is cleared when the game is closed. Cookies and IndexedDB are not available.
+  저장: localStorage에 넣은 내용은 그 기기의 그 브라우저에 남아서, 다시 들어오면 이어서 할 수 있어요. 게임 하나에 전부 합쳐(JSON 기준) 200,000자까지이고, 넘으면 새로 저장되지 않고 그 전 저장이 남아요. 아이가 지우거나 다른 게임을 많이 하면 없어질 수 있으니, 저장이 없어도 처음부터 되게 해 주세요. 게임을 고칠 때는 예전 저장도 읽을 수 있게 해 주세요. sessionStorage는 게임을 닫으면 지워지고, 쿠키와 IndexedDB는 쓸 수 없어요.
 - Dialogs: the text of alert() is shown inside the game for a moment, confirm() always answers yes, and prompt() answers with the value it suggests. Build questions and input fields into the game.
   알림 창: alert()의 글은 게임 안에 잠깐 보이고, confirm()은 늘 「확인」으로, prompt()는 미리 넣어 둔 값으로 답해요. 질문과 입력 칸은 게임 안에 직접 만들어 주세요.
 - Data: fetch() and XMLHttpRequest cannot read even the files of the game itself. Put questions or words into a .js file and load it with a `<script>` tag.

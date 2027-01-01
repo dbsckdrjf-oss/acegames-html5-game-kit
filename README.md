@@ -52,7 +52,7 @@ Our review decides which type a game is. The present conditions apply to games s
 - A complete game: start screen, goal, end, restart and sound switch, playable on phone and PC.
 - It takes at least 5 minutes until the first clear. An endless game has to become really harder and change as one plays.
 - At least 3 stages, each with a new place, opponent or way of playing. Stages with only higher numbers do not count. Puzzle, board and card games need at least 3 clearly different levels of difficulty instead.
-- At least one kind of growth: upgrades, unlocking, collecting or equipment. Records or a collection are enough for puzzle and board games. Saved data is cleared when the page is closed, so growth within one sitting is fine.
+- At least one kind of growth: upgrades, unlocking, collecting or equipment. Records or a collection are enough for puzzle and board games. What the game saves in localStorage is there again at the next visit.
 - A game with rough or careless graphics, or one that is over after a few tries, cannot pass, whatever its type. You get the reasons and may improve it and submit it again.
 - Your next game has to be a new game, not your earlier one with other pictures.
 - It must pass our review.
