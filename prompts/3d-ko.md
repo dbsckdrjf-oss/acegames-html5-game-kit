@@ -14,7 +14,10 @@
 fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, 코드로 만든 script 태그, location 이동, window.open, window.top, WebAssembly, requestPointerLock, requestFullscreen, alert, confirm, prompt. localStorage는 게임을 닫으면 지워지니 저장에 기대지 마세요.
 
 [모양과 소리]
-- 모양은 three.js의 기본 도형을 모아 만들고, 무늬가 필요하면 canvas에 그려 CanvasTexture로 쓰세요.
+- 상자, 원뿔, 공을 그대로 이어 붙인 모양으로 끝내지 마세요. BufferGeometry, ExtrudeGeometry, LatheGeometry, TubeGeometry로 둥근 모서리와 굴곡이 있는 정교한 모양을 만드세요.
+- 재질마다 canvas에 무늬(나뭇결, 천, 벽, 땅 등)를 그려 CanvasTexture로 입히세요. 한 가지 색으로만 칠하지 마세요.
+- 카메라를 돌려 볼 수 있게 하거나, 주인공이 높낮이가 있는 지형을 다닐 수 있게 하세요. 단계나 목표는 여러 개 넣으세요.
+- 주인공과 중요한 물건은 가까이에서 봐도 보기 좋게 만드세요. 화면이 거칠거나 엉성하면 심사를 통과하지 못해요.
 - 소리는 AudioContext로 만들고, 첫 터치나 클릭 다음에 켜세요.
 - 빛과 그림자를 넣어 입체로 보이게 해 주세요.
 

@@ -14,7 +14,7 @@
 1. 파일은 index.html 하나. 게임 엔진(Unity, Godot 등)이나 라이브러리 없이 HTML, CSS, JS를 직접 써서 모두 안에 넣고, 그림은 CSS, 캔버스, 이모지로 그려 줘.
 2. 화면 글은 모두 자연스러운 한국어. 글자 12px 이상, 버튼 40px 이상, 소리 켜기/끄기 버튼 포함.
 3. 사이트에서는 게임이 822x620(컴퓨터), 742x620(태블릿), 364x620(휴대폰 세로), 818x278(휴대폰 가로) 크기의 칸 안에 나와. 네 크기에서 모두 잘리거나 스크롤되지 않게. 마우스와 터치 모두 지원.
-4. 시작 버튼, 점수, 끝 화면, 다시 하기가 있어야 해. 폭력, 광고, 개인정보 입력은 넣지 마.
+4. 시작 버튼, 점수, 끝 화면, 다시 하기가 있어야 해. 폭력, 광고, 개인정보 입력은 넣지 마. 그림은 색, 명암, 움직임까지 다듬어 완성된 게임처럼 보기 좋게 만들어 줘. 화면이 거칠거나 엉성하면 심사를 통과하지 못해.
 5. 외부 URL, 외부 글꼴·라이브러리, fetch, XMLHttpRequest, WebSocket, eval, new Function, import(), document.write, window.open, window.top, 페이지 이동 코드는 쓰지 마. 이런 코드가 있으면 자동으로 반려돼. og:image 같은 공유 이미지 주소도 빼 줘.
 6. 사이트는 코드를 글자로 읽어서 검사해. 그러니 5번의 낱말은 주석이나 화면 글에도 쓰지 말고, location이라는 변수 이름과 fetch라는 함수 이름도 쓰지 마.
 7. 게임을 시작할 때: window.parent.postMessage({ type: "ace-start" }, "*");
@@ -52,7 +52,7 @@ https://www.acegames.kr/llms.txt 를 먼저 읽고, 그 규격에 맞는 한국 
    - promo_rules_agreed: 홍보 규칙에 동의하는지
    연락용 이메일도 나에게 물어봐. 게임만 제출할 때는 선택이고, 상품권을 받으려면 필수야. 내가 원할 때만 넣어.
 4. 모두 동의하면 POST /api/submit/token 으로 토큰을 받아 이 컴퓨터의 비공개 파일에 저장해. 이미 받은 토큰이 있으면 그것을 써. 토큰은 채팅이나 공개 저장소에 적지 마.
-5. index.html 파일 하나, 또는 index.html이 맨 위에 있는 ZIP을 POST /api/submit 으로 한 번 제출해. 429나 503이 오면 Retry-After에 적힌 초만큼 기다렸다가 다시 보내.
+5. index.html 파일 하나, 또는 index.html이 맨 위에 있는 ZIP을 POST /api/submit 으로 한 번 제출해. 파일이 20MB보다 크면(100MB까지) 먼저 파일만 그대로 POST /api/submit/file 로 보내고(X-Submit-Token 헤더에 토큰, 예: curl -X POST -T game.zip), 응답의 file_id를 file 대신 넣어서 POST /api/submit 으로 제출해. file_id는 2시간 동안만 쓸 수 있어. 429나 503이 오면 Retry-After에 적힌 초만큼 기다렸다가 다시 보내.
 6. 자동 반려되면 사유를 보여 주고 고친 다음, 다시 제출해도 되는지 물어봐. 하루 10번까지만 제출할 수 있어.
 7. 끝나면 제출 ID와 상태를 알려 주고, ID를 꼭 저장해 두라고 말해 줘. pending_review는 사람이 검토 중이라는 뜻이고 아직 공개된 것이 아니야.
 ```
